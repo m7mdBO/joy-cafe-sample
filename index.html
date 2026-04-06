@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Joy Cafe Kuwait | TODAY I CHOOSE JOY</title>
+  <meta name="description" content="Joy Cafe Kuwait — Premium crepes, artisan desserts, and specialty drinks. 4 branches across Kuwait. Order on Talabat or Deliveroo.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream:      '#F5F1E8',
+            gold:       '#D4A574',
+            'gold-dark':'#B8925A',
+            accent:     '#FFEB3B',
+            brown:      '#8B4513',
+            'brown-mid':'#7A3B10',
+            'brown-dark':'#5D2E0C',
+          },
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'serif'],
+            body:    ['"DM Sans"', 'sans-serif'],
+            arabic:  ['Cairo', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    /* ─── BASE ─────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: #F5F1E8;
+      color: #8B4513;
+      overflow-x: hidden;
+    }
+
+    html[lang="ar"] body,
+    html[lang="ar"] .font-display { font-family: 'Cairo', sans-serif; }
+    html[lang="ar"] .font-body    { font-family: 'Cairo', sans-serif; }
+
+    .font-display { font-family: 'Cormorant Garamond', serif; }
+
+    /* LTR lock for phone numbers */
+    .ltr-force { direction: ltr; unicode-bidi: embed; }
+
+    /* ─── ANIMATIONS ────────────────────────────────── */
+    @keyframes float      { 0%,100%{transform:translateY(0)}  50%{transform:translateY(-14px)} }
+    @keyframes spin-slow  { to{transform:rotate(360deg)} }
+    @keyframes ticker     { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+    @keyframes fadeUp     { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+
+    .float-anim  { animation: float     5s ease-in-out infinite; }
+    .spin-ring   { animation: spin-slow 22s linear     infinite; }
+
+    .ticker-track { animation: ticker 24s linear infinite; white-space: nowrap; }
+
+    /* ─── SCROLL REVEAL ──────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+
+    /* ─── NAV UNDERLINE ─────────────────────────────── */
+    .nav-link { position:relative; }
+    .nav-link::after {
+      content:''; position:absolute; bottom:-2px; left:0;
+      width:0; height:1px; background:#D4A574;
+      transition: width .3s ease;
+    }
+    .nav-link:hover::after { width:100%; }
+
+    /* ─── MENU TABS ─────────────────────────────────── */
+    .tab-btn.active  { background:#8B4513; color:#F5F1E8; border-color:#8B4513; }
+    .tab-pane        { display:none; }
+    .tab-pane.active { display:grid; }
+
+    /* ─── CARD HOVER ─────────────────────────────────── */
+    .card {
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(139,69,19,.15);
+    }
+
+    /* ─── CIRCULAR IMAGE ─────────────────────────────── */
+    .circle-img { border-radius: 50%; overflow: hidden; }
+
+    /* ─── MOBILE MENU ────────────────────────────────── */
+    #mobile-nav { display:none; }
+    #mobile-nav.open { display:block; }
+
+    /* ─── GRAIN OVERLAY ──────────────────────────────── */
+    .grain::after {
+      content:''; position:absolute; inset:0; pointer-events:none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+      opacity:.5;
+    }
+  </style>
+</head>
+
+<body class="bg-cream">
+
+<!-- ═══════════════════════════════════════════
+     HEADER / NAV
+═══════════════════════════════════════════ -->
+<header id="site-header" class="fixed inset-x-0 top-0 z-50 bg-cream/95 backdrop-blur-sm border-b border-gold/20 transition-shadow duration-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 md:h-20">
+
+      <!-- LOGO -->
+      <a href="#" class="flex items-center gap-3 shrink-0">
+        <div class="relative w-12 h-12">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-12 h-12">
+            <circle cx="24" cy="24" r="22" stroke="#D4A574" stroke-width="1.5"/>
+            <circle cx="24" cy="24" r="18" fill="#8B4513" fill-opacity=".06"/>
+            <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle"
+                  font-family="Cormorant Garamond,serif" font-size="15" font-weight="600"
+                  fill="#8B4513">JY</text>
+            <!-- coffee leaf -->
+            <ellipse cx="36.5" cy="11.5" rx="2.8" ry="5" fill="#D4A574" fill-opacity=".75"
+                     transform="rotate(-38 36.5 11.5)"/>
+            <line x1="36.5" y1="8" x2="36.5" y2="15" stroke="#8B4513" stroke-width=".6"
+                  stroke-opacity=".4"/>
+          </svg>
+        </div>
+        <div>
+          <div class="font-display text-xl font-semibold text-brown leading-tight">Joy Cafe</div>
+          <div class="text-[10px] text-gold tracking-widest uppercase" data-i18n="nav_tagline">Kuwait · Since 2012</div>
+        </div>
+      </a>
+
+      <!-- DESKTOP NAV -->
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="#bestsellers" class="nav-link text-sm text-brown/65 hover:text-brown transition-colors font-medium" data-i18n="nav_menu">Menu</a>
+        <a href="#story"       class="nav-link text-sm text-brown/65 hover:text-brown transition-colors font-medium" data-i18n="nav_story">Our Story</a>
+        <a href="#branches"    class="nav-link text-sm text-brown/65 hover:text-brown transition-colors font-medium" data-i18n="nav_branches">Branches</a>
+        <a href="#order"       class="nav-link text-sm text-brown/65 hover:text-brown transition-colors font-medium" data-i18n="nav_order">Order Now</a>
+      </nav>
+
+      <!-- RIGHT CLUSTER -->
+      <div class="flex items-center gap-3">
+        <!-- Language switcher -->
+        <div class="flex items-center rounded-full border border-gold/40 overflow-hidden text-xs font-semibold">
+          <button onclick="setLang('en')" id="btn-en" class="px-3 py-1.5 transition-all bg-brown text-cream">EN</button>
+          <button onclick="setLang('ar')" id="btn-ar" class="px-3 py-1.5 transition-all text-brown">عربي</button>
+        </div>
+        <!-- Order CTA (desktop) -->
+        <a href="https://www.talabat.com/kuwait/joy-cafe" target="_blank"
+           class="hidden md:inline-flex items-center gap-2 bg-brown text-cream text-xs font-semibold px-4 py-2.5 rounded-full hover:bg-brown-mid transition-colors">
+          <i class="fas fa-motorcycle text-gold"></i>
+          <span data-i18n="nav_cta">Order Now</span>
+        </a>
+        <!-- Hamburger -->
+        <button onclick="toggleMobile()" class="md:hidden text-brown p-1.5">
+          <i id="ham-icon" class="fas fa-bars text-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- MOBILE NAV -->
+    <div id="mobile-nav" class="md:hidden border-t border-gold/20 py-4">
+      <nav class="flex flex-col gap-4 pb-2">
+        <a href="#bestsellers" onclick="toggleMobile()" class="text-sm font-medium text-brown" data-i18n="nav_menu">Menu</a>
+        <a href="#story"       onclick="toggleMobile()" class="text-sm font-medium text-brown" data-i18n="nav_story">Our Story</a>
+        <a href="#branches"    onclick="toggleMobile()" class="text-sm font-medium text-brown" data-i18n="nav_branches">Branches</a>
+        <a href="#order"       onclick="toggleMobile()" class="text-sm font-medium text-brown" data-i18n="nav_order">Order Now</a>
+        <a href="https://www.talabat.com/kuwait/joy-cafe" target="_blank"
+           class="inline-flex items-center gap-2 bg-brown text-cream text-sm font-semibold px-5 py-2.5 rounded-full w-fit mt-1">
+          <i class="fas fa-motorcycle text-gold"></i>
+          <span data-i18n="nav_cta">Order Now</span>
+        </a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+
+<!-- ═══════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════ -->
+<section class="relative min-h-screen flex items-center pt-20 overflow-hidden grain">
+
+  <!-- Decorative circles -->
+  <div class="absolute top-24 right-8 w-72 h-72 rounded-full border border-gold/18 pointer-events-none"></div>
+  <div class="absolute top-40 right-24 w-52 h-52 rounded-full border border-gold/25 pointer-events-none"></div>
+  <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full border border-gold/12 pointer-events-none"></div>
+  <div class="absolute top-1/2 left-1/3 w-20 h-20 bg-accent/25 rounded-full blur-2xl pointer-events-none"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+
+      <!-- TEXT COLUMN -->
+      <div class="order-2 lg:order-1">
+        <!-- Badge -->
+        <div class="inline-flex items-center gap-2 bg-accent/30 text-brown text-xs font-semibold px-4 py-2 rounded-full mb-6 reveal">
+          <i class="fas fa-star text-gold text-[10px]"></i>
+          <span data-i18n="hero_badge">Est. 2012 &nbsp;·&nbsp; 4 Branches in Kuwait</span>
+        </div>
+
+        <!-- Headline -->
+        <h1 class="font-display text-6xl sm:text-7xl lg:text-8xl font-semibold text-brown leading-[0.88] mb-6 reveal" style="transition-delay:.08s">
+          <span data-i18n="hero_line1">TODAY</span><br>
+          <em class="text-gold not-italic" data-i18n="hero_line2">I Choose</em><br>
+          <span data-i18n="hero_line3">JOY</span>
+        </h1>
+
+        <!-- Sub -->
+        <p class="text-brown/55 text-base md:text-lg leading-relaxed max-w-md mb-8 reveal" style="transition-delay:.16s" data-i18n="hero_sub">
+          Premium crepes, artisan desserts, and specialty drinks — crafted with passion in Kuwait since 2012.
+        </p>
+
+        <!-- CTAs -->
+        <div class="flex flex-wrap gap-3 reveal" style="transition-delay:.24s">
+          <a href="https://www.talabat.com/kuwait/joy-cafe" target="_blank"
+             class="flex items-center gap-2 bg-brown text-cream font-semibold px-6 py-3.5 rounded-full hover:bg-brown-mid transition-all hover:scale-105 shadow-lg shadow-brown/20">
+            <i class="fas fa-motorcycle text-gold"></i>
+            <span data-i18n="hero_cta1">Order on Talabat</span>
+          </a>
+          <a href="https://deliveroo.com.kw/en/menu/kuwait/al-shaheed/joy-cafe-kuwait-city" target="_blank"
+             class="flex items-center gap-2 bg-transparent border-2 border-brown text-brown font-semibold px-6 py-3.5 rounded-full hover:bg-brown hover:text-cream transition-all">
+            <i class="fas fa-bag-shopping"></i>
+            <span data-i18n="hero_cta2">Order on Deliveroo</span>
+          </a>
+        </div>
+
+        <!-- Stats row -->
+        <div class="flex gap-8 mt-10 pt-10 border-t border-gold/25 reveal" style="transition-delay:.32s">
+          <div>
+            <div class="font-display text-3xl font-semibold text-brown">51K+</div>
+            <div class="text-xs text-brown/45 mt-0.5" data-i18n="stat1">Followers</div>
+          </div>
+          <div>
+            <div class="font-display text-3xl font-semibold text-brown">4</div>
+            <div class="text-xs text-brown/45 mt-0.5" data-i18n="stat2">Branches</div>
+          </div>
+          <div>
+            <div class="font-display text-3xl font-semibold text-brown">14+</div>
+            <div class="text-xs text-brown/45 mt-0.5" data-i18n="stat3">Years of Joy</div>
+          </div>
+          <div>
+            <div class="font-display text-3xl font-semibold text-brown flex items-center gap-1">4.5<i class="fas fa-star text-gold text-lg"></i></div>
+            <div class="text-xs text-brown/45 mt-0.5" data-i18n="stat4">Talabat Rating</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- IMAGE COLUMN -->
+      <div class="order-1 lg:order-2 flex justify-center lg:justify-end">
+        <div class="relative">
+          <!-- Outer spinning ring -->
+          <div class="absolute rounded-full border border-gold/30 spin-ring pointer-events-none"
+               style="inset:-28px"></div>
+          <!-- Gold ring -->
+          <div class="absolute rounded-full border-2 border-gold pointer-events-none"
+               style="inset:-10px"></div>
+
+          <!-- Main circular hero image -->
+          <div class="circle-img w-72 h-72 sm:w-80 sm:h-80 lg:w-[400px] lg:h-[400px] float-anim shadow-2xl shadow-brown/25">
+            <img src="https://images.unsplash.com/photo-1519676867240-f03562e64548?w=600&auto=format&fit=crop&q=80"
+                 alt="Joy Crepe" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-brown/20 to-transparent"></div>
+          </div>
+
+          <!-- Bestseller badge -->
+          <div class="absolute -bottom-5 -left-5 bg-accent text-brown text-xs font-bold px-4 py-2 rounded-full shadow-lg shadow-accent/30 float-anim" style="animation-delay:.6s">
+            <i class="fas fa-fire mr-1"></i>
+            <span data-i18n="hero_badge2">Best Seller</span>
+          </div>
+
+          <!-- Accent mini circle -->
+          <div class="absolute -top-4 -right-4 w-16 h-16 rounded-full border-2 border-gold shadow-md overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1548907040-4baa42d10919?w=120&auto=format&fit=crop&q=80"
+                 alt="Dessert" class="w-full h-full object-cover">
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     TICKER
+═══════════════════════════════════════════ -->
+<div class="bg-brown text-cream py-3 overflow-hidden select-none">
+  <div class="ticker-track inline-flex gap-10 text-sm font-semibold tracking-wide items-center">
+    <span>TODAY I CHOOSE JOY</span>
+    <i class="fas fa-circle text-gold text-[8px]"></i>
+    <span data-i18n="tick1">Fresh Crepes Daily</span>
+    <i class="fas fa-circle text-gold text-[8px]"></i>
+    <span data-i18n="tick2">4 Branches Across Kuwait</span>
+    <i class="fas fa-circle text-gold text-[8px]"></i>
+    <span data-i18n="tick3">Delivery via Talabat &amp; Deliveroo</span>
+    <i class="fas fa-circle text-gold text-[8px]"></i>
+    <span data-i18n="tick4">Catering &amp; Events</span>
+    <i class="fas fa-circle text-gold text-[8px]"></i>
+    <!-- duplicate for seamless loop -->
+    <span>TODAY I CHOOSE JOY</span>
+    <i class="fas fa-circle text-gold text-[8px]"></i>
+    <span data-i18n="tick1">Fresh Crepes Daily</span>
+    <i class="fas fa-circle text-gold text-[8px]"></i>
+    <span data-i18n="tick2">4 Branches Across Kuwait</span>
+    <i class="fas fa-circle text-gold text-[8px]"></i>
+    <span data-i18n="tick3">Delivery via Talabat &amp; Deliveroo</span>
+    <i class="fas fa-circle text-gold text-[8px]"></i>
+    <span data-i18n="tick4">Catering &amp; Events</span>
+    <i class="fas fa-circle text-gold text-[8px]"></i>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     BEST SELLERS
+═══════════════════════════════════════════ -->
+<section id="bestsellers" class="py-24 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="text-center mb-14 reveal">
+      <div class="inline-flex items-center gap-3 text-gold text-xs font-semibold tracking-widest uppercase mb-4">
+        <div class="w-10 h-px bg-gold/60"></div>
+        <span data-i18n="bs_eyebrow">Customer Favorites</span>
+        <div class="w-10 h-px bg-gold/60"></div>
+      </div>
+      <h2 class="font-display text-4xl md:text-5xl lg:text-6xl font-semibold text-brown" data-i18n="bs_title">Best Sellers</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+      <!-- Card 1 -->
+      <div class="card bg-white/60 rounded-3xl overflow-hidden border border-gold/20 reveal">
+        <div class="relative h-56">
+          <img src="https://images.unsplash.com/photo-1519676867240-f03562e64548?w=600&auto=format&fit=crop&q=80"
+               alt="Joy Crepe" class="w-full h-full object-cover">
+          <span class="absolute top-4 right-4 bg-accent text-brown text-[11px] font-bold px-3 py-1 rounded-full">
+            <i class="fas fa-fire mr-1"></i>#1
+          </span>
+        </div>
+        <div class="p-6">
+          <h3 class="font-display text-2xl font-semibold text-brown mb-2" data-i18n="bs1_name">Joy Crepe</h3>
+          <p class="text-brown/55 text-sm leading-relaxed" data-i18n="bs1_desc">Our signature crepe — thin, golden, and filled with your choice of sweet or savory ingredients.</p>
+        </div>
+      </div>
+
+      <!-- Card 2 — featured (dark) -->
+      <div class="card bg-brown rounded-3xl overflow-hidden reveal" style="transition-delay:.1s">
+        <div class="relative h-56">
+          <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=600&auto=format&fit=crop&q=80"
+               alt="Kinder Crepe" class="w-full h-full object-cover">
+          <span class="absolute top-4 right-4 bg-accent text-brown text-[11px] font-bold px-3 py-1 rounded-full">
+            <i class="fas fa-heart mr-1"></i><span data-i18n="bs_fanfave">Fan Fave</span>
+          </span>
+        </div>
+        <div class="p-6">
+          <h3 class="font-display text-2xl font-semibold text-cream mb-2" data-i18n="bs2_name">Kinder Crepe</h3>
+          <p class="text-cream/55 text-sm leading-relaxed" data-i18n="bs2_desc">Loaded with Kinder chocolate, topped with fresh raspberries. Pure indulgence in every bite.</p>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="card bg-white/60 rounded-3xl overflow-hidden border border-gold/20 reveal" style="transition-delay:.2s">
+        <div class="relative h-56">
+          <img src="https://images.unsplash.com/photo-1548907040-4baa42d10919?w=600&auto=format&fit=crop&q=80"
+               alt="Chocolate Fondue" class="w-full h-full object-cover">
+          <span class="absolute top-4 right-4 bg-accent text-brown text-[11px] font-bold px-3 py-1 rounded-full">
+            <i class="fas fa-star mr-1"></i><span data-i18n="bs_musttry">Must Try</span>
+          </span>
+        </div>
+        <div class="p-6">
+          <h3 class="font-display text-2xl font-semibold text-brown mb-2" data-i18n="bs3_name">Choco Fondue</h3>
+          <p class="text-brown/55 text-sm leading-relaxed" data-i18n="bs3_desc">Rich, warm chocolate fondue served with fresh fruits and dippers — a true celebration dessert.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     FULL MENU (tabbed)
+═══════════════════════════════════════════ -->
+<section id="menu" class="py-24 px-4 sm:px-6 lg:px-8 bg-white/40">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="text-center mb-12 reveal">
+      <div class="inline-flex items-center gap-3 text-gold text-xs font-semibold tracking-widest uppercase mb-4">
+        <div class="w-10 h-px bg-gold/60"></div>
+        <span data-i18n="menu_eyebrow">Explore</span>
+        <div class="w-10 h-px bg-gold/60"></div>
+      </div>
+      <h2 class="font-display text-4xl md:text-5xl lg:text-6xl font-semibold text-brown" data-i18n="menu_title">Our Menu</h2>
+    </div>
+
+    <!-- Tab buttons -->
+    <div class="flex flex-wrap justify-center gap-3 mb-10 reveal">
+      <button onclick="switchTab('crepes')"   data-tab="crepes"   class="tab-btn active  border border-gold/40 text-brown px-6 py-2.5 rounded-full text-sm font-semibold transition-all" data-i18n="tab_crepes">Crepes</button>
+      <button onclick="switchTab('desserts')" data-tab="desserts" class="tab-btn          border border-gold/40 text-brown px-6 py-2.5 rounded-full text-sm font-semibold transition-all" data-i18n="tab_desserts">Desserts</button>
+      <button onclick="switchTab('savory')"   data-tab="savory"   class="tab-btn          border border-gold/40 text-brown px-6 py-2.5 rounded-full text-sm font-semibold transition-all" data-i18n="tab_savory">Savory</button>
+      <button onclick="switchTab('drinks')"   data-tab="drinks"   class="tab-btn          border border-gold/40 text-brown px-6 py-2.5 rounded-full text-sm font-semibold transition-all" data-i18n="tab_drinks">Beverages</button>
+    </div>
+
+    <!-- CREPES -->
+    <div id="tab-crepes" class="tab-pane active grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="card bg-cream rounded-2xl overflow-hidden border border-gold/20">
+        <img src="https://images.unsplash.com/photo-1519676867240-f03562e64548?w=400&auto=format&fit=crop&q=80" class="w-full h-40 object-cover" alt="Joy Crepe">
+        <div class="p-4"><h4 class="font-display text-lg font-semibold text-brown" data-i18n="c1">Joy Crepe</h4><p class="text-brown/50 text-xs mt-1" data-i18n="c1d">Our classic signature crepe</p></div>
+      </div>
+      <div class="card bg-cream rounded-2xl overflow-hidden border border-gold/20">
+        <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=400&auto=format&fit=crop&q=80" class="w-full h-40 object-cover" alt="Kinder Crepe">
+        <div class="p-4"><h4 class="font-display text-lg font-semibold text-brown" data-i18n="c2">Kinder Crepe</h4><p class="text-brown/50 text-xs mt-1" data-i18n="c2d">Kinder chocolate &amp; fresh raspberries</p></div>
+      </div>
+      <div class="card bg-cream rounded-2xl overflow-hidden border border-gold/20">
+        <img src="https://images.unsplash.com/photo-1565299543923-37dd37887442?w=400&auto=format&fit=crop&q=80" class="w-full h-40 object-cover" alt="Choco Strawberry Crepe">
+        <div class="p-4"><h4 class="font-display text-lg font-semibold text-brown" data-i18n="c3">Choco Strawberry</h4><p class="text-brown/50 text-xs mt-1" data-i18n="c3d">Rich chocolate meets fresh strawberry</p></div>
+      </div>
+      <div class="card bg-cream rounded-2xl overflow-hidden border border-gold/20">
+        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&auto=format&fit=crop&q=80" class="w-full h-40 object-cover" alt="Brownie Crepe">
+        <div class="p-4"><h4 class="font-display text-lg font-semibold text-brown" data-i18n="c4">Brownie Crepe</h4><p class="text-brown/50 text-xs mt-1" data-i18n="c4d">Crepe stuffed with brownie &amp; raspberries</p></div>
+      </div>
+    </div>
+
+    <!-- DESSERTS -->
+    <div id="tab-desserts" class="tab-pane grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="card bg-cream rounded-2xl overflow-hidden border border-gold/20">
+        <img src="https://images.unsplash.com/photo-1548907040-4baa42d10919?w=400&auto=format&fit=crop&q=80" class="w-full h-40 object-cover" alt="Chocolate Fondue">
+        <div class="p-4"><h4 class="font-display text-lg font-semibold text-brown" data-i18n="d1">Chocolate Fondue</h4><p class="text-brown/50 text-xs mt-1" data-i18n="d1d">Warm chocolate with fruit dippers</p></div>
+      </div>
+      <div class="card bg-cream rounded-2xl overflow-hidden border border-gold/20">
+        <img src="https://images.unsplash.com/photo-1611293388250-580b08c4a145?w=400&auto=format&fit=crop&q=80" class="w-full h-40 object-cover" alt="Souffle">
+        <div class="p-4"><h4 class="font-display text-lg font-semibold text-brown" data-i18n="d2">Souffles</h4><p class="text-brown/50 text-xs mt-1" data-i18n="d2d">Light, airy, perfectly risen</p></div>
+      </div>
+      <div class="card bg-cream rounded-2xl overflow-hidden border border-gold/20">
+        <img src="https://images.unsplash.com/photo-1562440499-64c9a111f713?w=400&auto=format&fit=crop&q=80" class="w-full h-40 object-cover" alt="Cakes">
+        <div class="p-4"><h4 class="font-display text-lg font-semibold text-brown" data-i18n="d3">Signature Cakes</h4><p class="text-brown/50 text-xs mt-1" data-i18n="d3d">Custom celebration cakes</p></div>
+      </div>
+      <div class="card bg-cream rounded-2xl overflow-hidden border border-gold/20">
+        <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=400&auto=format&fit=crop&q=80" class="w-full h-40 object-cover" alt="Pastries">
+        <div class="p-4"><h4 class="font-display text-lg font-semibold text-brown" data-i18n="d4">Pastries</h4><p class="text-brown/50 text-xs mt-1" data-i18n="d4d">Freshly baked each morning</p></div>
+      </div>
+    </div>
+
+    <!-- SAVORY -->
+    <div id="tab-savory" class="tab-pane grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="card bg-cream rounded-2xl overflow-hidden border border-gold/20">
+        <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=400&auto=format&fit=crop&q=80" class="w-full h-40 object-cover" alt="Biryani">
+        <div class="p-4"><h4 class="font-display text-lg font-semibold text-brown" data-i18n="s1">Biryani</h4><p class="text-brown/50 text-xs mt-1" data-i18n="s1d">Aromatic, perfectly spiced rice</p></div>
+      </div>
+      <div class="card bg-cream rounded-2xl overflow-hidden border border-gold/20">
+        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&auto=format&fit=crop&q=80" class="w-full h-40 object-cover" alt="Salads">
+        <div class="p-4"><h4 class="font-display text-lg font-semibold text-brown" data-i18n="s2">Fresh Salads</h4><p class="text-brown/50 text-xs mt-1" data-i18n="s2d">Crisp, seasonal ingredients</p></div>
+      </div>
+      <div class="card bg-cream rounded-2xl overflow-hidden border border-gold/20">
+        <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=400&auto=format&fit=crop&q=80" class="w-full h-40 object-cover" alt="Pasta">
+        <div class="p-4"><h4 class="font-display text-lg font-semibold text-brown" data-i18n="s3">Pasta</h4><p class="text-brown/50 text-xs mt-1" data-i18n="s3d">Classic pasta, made fresh daily</p></div>
+      </div>
+      <div class="card bg-cream rounded-2xl overflow-hidden border border-gold/20">
+        <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=400&auto=format&fit=crop&q=80" class="w-full h-40 object-cover" alt="Sandwiches">
+        <div class="p-4"><h4 class="font-display text-lg font-semibold text-brown" data-i18n="s4">Sandwiches</h4><p class="text-brown/50 text-xs mt-1" data-i18n="s4d">Hearty, satisfying bites</p></div>
+      </div>
+    </div>
+
+    <!-- BEVERAGES -->
+    <div id="tab-drinks" class="tab-pane grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="card bg-cream rounded-2xl overflow-hidden border border-gold/20">
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&auto=format&fit=crop&q=80" class="w-full h-40 object-cover" alt="Coffee">
+        <div class="p-4"><h4 class="font-display text-lg font-semibold text-brown" data-i18n="b1">Specialty Coffee</h4><p class="text-brown/50 text-xs mt-1" data-i18n="b1d">Espresso to specialty lattes</p></div>
+      </div>
+      <div class="card bg-cream rounded-2xl overflow-hidden border border-gold/20">
+        <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400&auto=format&fit=crop&q=80" class="w-full h-40 object-cover" alt="Iced Drinks">
+        <div class="p-4"><h4 class="font-display text-lg font-semibold text-brown" data-i18n="b2">Iced Drinks</h4><p class="text-brown/50 text-xs mt-1" data-i18n="b2d">Refreshing cold beverages</p></div>
+      </div>
+      <div class="card bg-cream rounded-2xl overflow-hidden border border-gold/20">
+        <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=400&auto=format&fit=crop&q=80" class="w-full h-40 object-cover" alt="Specialty Drinks">
+        <div class="p-4"><h4 class="font-display text-lg font-semibold text-brown" data-i18n="b3">Specialty Drinks</h4><p class="text-brown/50 text-xs mt-1" data-i18n="b3d">Unique signature beverages</p></div>
+      </div>
+      <div class="card bg-cream rounded-2xl overflow-hidden border border-gold/20">
+        <img src="https://images.unsplash.com/photo-1572490122747-3e9be75fe242?w=400&auto=format&fit=crop&q=80" class="w-full h-40 object-cover" alt="Hot Drinks">
+        <div class="p-4"><h4 class="font-display text-lg font-semibold text-brown" data-i18n="b4">Hot Drinks</h4><p class="text-brown/50 text-xs mt-1" data-i18n="b4d">Warming seasonal specials</p></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     OUR STORY
+═══════════════════════════════════════════ -->
+<section id="story" class="py-24 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+      <!-- IMAGE GRID -->
+      <div class="relative reveal">
+        <div class="grid grid-cols-2 gap-4">
+          <div class="rounded-2xl overflow-hidden h-52 md:h-64">
+            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=400&auto=format&fit=crop&q=80" class="w-full h-full object-cover" alt="">
+          </div>
+          <div class="rounded-2xl overflow-hidden h-52 md:h-64 mt-8">
+            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&auto=format&fit=crop&q=80" class="w-full h-full object-cover" alt="">
+          </div>
+          <div class="rounded-2xl overflow-hidden h-52 md:h-64 -mt-8">
+            <img src="https://images.unsplash.com/photo-1562440499-64c9a111f713?w=400&auto=format&fit=crop&q=80" class="w-full h-full object-cover" alt="">
+          </div>
+          <div class="rounded-2xl overflow-hidden h-52 md:h-64">
+            <img src="https://images.unsplash.com/photo-1519676867240-f03562e64548?w=400&auto=format&fit=crop&q=80" class="w-full h-full object-cover" alt="">
+          </div>
+        </div>
+        <!-- Decorative rings -->
+        <div class="absolute -bottom-7 -right-7 w-28 h-28 rounded-full border-2 border-gold/35 pointer-events-none"></div>
+        <div class="absolute -top-7 -left-7 w-20 h-20 rounded-full border border-gold/25 pointer-events-none"></div>
+      </div>
+
+      <!-- TEXT -->
+      <div class="reveal" style="transition-delay:.15s">
+        <div class="inline-flex items-center gap-3 text-gold text-xs font-semibold tracking-widest uppercase mb-6">
+          <div class="w-10 h-px bg-gold/60"></div>
+          <span data-i18n="story_eyebrow">Since 2012</span>
+        </div>
+
+        <h2 class="font-display text-4xl md:text-5xl font-semibold text-brown leading-tight mb-6" data-i18n="story_title">
+          Born from a<br>Passion for Joy
+        </h2>
+
+        <p class="text-brown/55 leading-relaxed mb-5" data-i18n="story_p1">
+          Joy Cafe started as a home-based dream in 2012 — a passion project born from love of quality desserts and unique culinary experiences. Two years later, our first physical outlet opened its doors, and Kuwait welcomed us with open arms.
+        </p>
+        <p class="text-brown/55 leading-relaxed mb-8" data-i18n="story_p2">
+          Today, with 4 branches across Kuwait's prime locations and a loyal community of over 51,000 followers, we remain true to our founding mission: delivering moments of joy through premium food and genuine hospitality.
+        </p>
+
+        <!-- Timeline -->
+        <div class="flex gap-6">
+          <div class="flex flex-col items-center gap-0">
+            <div class="w-3 h-3 rounded-full bg-gold shrink-0"></div>
+            <div class="w-px flex-1 bg-gold/30"></div>
+            <div class="w-3 h-3 rounded-full bg-gold shrink-0"></div>
+            <div class="w-px flex-1 bg-gold/30"></div>
+            <div class="w-3 h-3 rounded-full bg-gold shrink-0"></div>
+          </div>
+          <div class="flex flex-col justify-between py-0.5 gap-6">
+            <div>
+              <div class="text-[11px] text-gold font-semibold tracking-wider">2012</div>
+              <div class="text-sm text-brown font-medium" data-i18n="tl1">Home-based beginnings</div>
+            </div>
+            <div>
+              <div class="text-[11px] text-gold font-semibold tracking-wider">2014</div>
+              <div class="text-sm text-brown font-medium" data-i18n="tl2">First outlet opens in Kuwait</div>
+            </div>
+            <div>
+              <div class="text-[11px] text-gold font-semibold tracking-wider" data-i18n="tl3_year">Today</div>
+              <div class="text-sm text-brown font-medium" data-i18n="tl3">4 branches · 51K+ followers</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     BRANCHES
+═══════════════════════════════════════════ -->
+<section id="branches" class="py-24 px-4 sm:px-6 lg:px-8 bg-brown text-cream">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="text-center mb-14 reveal">
+      <div class="inline-flex items-center gap-3 text-gold text-xs font-semibold tracking-widest uppercase mb-4">
+        <div class="w-10 h-px bg-gold/50"></div>
+        <span data-i18n="br_eyebrow">Find Us</span>
+        <div class="w-10 h-px bg-gold/50"></div>
+      </div>
+      <h2 class="font-display text-4xl md:text-5xl lg:text-6xl font-semibold text-cream" data-i18n="br_title">Our Branches</h2>
+      <p class="text-cream/45 mt-4 max-w-md mx-auto text-sm" data-i18n="br_sub">Visit us at any of our 4 locations across Kuwait's prime destinations.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+      <div class="card border border-gold/20 rounded-2xl p-6 hover:border-gold/50 transition-colors reveal">
+        <div class="w-11 h-11 rounded-full border border-gold/40 flex items-center justify-center mb-5">
+          <i class="fas fa-location-dot text-gold text-sm"></i>
+        </div>
+        <h3 class="font-display text-xl font-semibold text-cream mb-1" data-i18n="br1_name">The Gate Mall</h3>
+        <p class="text-cream/45 text-sm mb-5" data-i18n="br1_loc">The Gate Mall, Kuwait</p>
+        <div class="border-t border-gold/20 pt-4 flex items-center gap-2">
+          <i class="fas fa-phone text-gold text-xs"></i>
+          <a href="tel:65538510" class="text-cream/60 text-sm hover:text-gold transition-colors ltr-force">65538510</a>
+        </div>
+      </div>
+
+      <div class="card border border-gold/20 rounded-2xl p-6 hover:border-gold/50 transition-colors reveal" style="transition-delay:.1s">
+        <div class="w-11 h-11 rounded-full border border-gold/40 flex items-center justify-center mb-5">
+          <i class="fas fa-location-dot text-gold text-sm"></i>
+        </div>
+        <h3 class="font-display text-xl font-semibold text-cream mb-1" data-i18n="br2_name">The Spot, Miseilah</h3>
+        <p class="text-cream/45 text-sm mb-5" data-i18n="br2_loc">The Spot, Miseilah Beach, Kuwait</p>
+        <div class="border-t border-gold/20 pt-4 flex items-center gap-2">
+          <i class="fas fa-phone text-gold text-xs"></i>
+          <a href="tel:65538510" class="text-cream/60 text-sm hover:text-gold transition-colors ltr-force">65538510</a>
+        </div>
+      </div>
+
+      <div class="card border border-gold/20 rounded-2xl p-6 hover:border-gold/50 transition-colors reveal" style="transition-delay:.2s">
+        <div class="w-11 h-11 rounded-full border border-gold/40 flex items-center justify-center mb-5">
+          <i class="fas fa-location-dot text-gold text-sm"></i>
+        </div>
+        <h3 class="font-display text-xl font-semibold text-cream mb-1" data-i18n="br3_name">Kuwait City</h3>
+        <p class="text-cream/45 text-sm mb-5" data-i18n="br3_loc">Kuwait City Branch</p>
+        <div class="border-t border-gold/20 pt-4 flex items-center gap-2">
+          <i class="fas fa-phone text-gold text-xs"></i>
+          <a href="tel:65538510" class="text-cream/60 text-sm hover:text-gold transition-colors ltr-force">65538510</a>
+        </div>
+      </div>
+
+      <div class="card border border-gold/20 rounded-2xl p-6 hover:border-gold/50 transition-colors reveal" style="transition-delay:.3s">
+        <div class="w-11 h-11 rounded-full border border-gold/40 flex items-center justify-center mb-5">
+          <i class="fas fa-location-dot text-gold text-sm"></i>
+        </div>
+        <h3 class="font-display text-xl font-semibold text-cream mb-1" data-i18n="br4_name">Kuwait</h3>
+        <p class="text-cream/45 text-sm mb-5" data-i18n="br4_loc">Coming Soon · New Location</p>
+        <div class="border-t border-gold/20 pt-4 flex items-center gap-2">
+          <i class="fas fa-phone text-gold text-xs"></i>
+          <a href="tel:65538510" class="text-cream/60 text-sm hover:text-gold transition-colors ltr-force">65538510</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     ORDER NOW
+═══════════════════════════════════════════ -->
+<section id="order" class="py-28 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+
+  <!-- Accent blob -->
+  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-accent/15 rounded-full blur-3xl pointer-events-none"></div>
+
+  <div class="max-w-3xl mx-auto text-center relative reveal">
+
+    <div class="inline-flex items-center gap-3 text-gold text-xs font-semibold tracking-widest uppercase mb-6">
+      <div class="w-10 h-px bg-gold/60"></div>
+      <span data-i18n="ord_eyebrow">Delivery</span>
+      <div class="w-10 h-px bg-gold/60"></div>
+    </div>
+
+    <h2 class="font-display text-5xl md:text-7xl font-semibold text-brown mb-5 leading-[0.9]" data-i18n="ord_title">
+      Bring Joy<br><em class="text-gold not-italic">Home</em>
+    </h2>
+
+    <p class="text-brown/55 text-base md:text-lg leading-relaxed mb-10 max-w-sm mx-auto" data-i18n="ord_sub">
+      Order your favorite crepes and desserts delivered straight to your door across Kuwait.
+    </p>
+
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="https://www.talabat.com/kuwait/joy-cafe" target="_blank"
+         class="group inline-flex items-center justify-center gap-3 bg-brown text-cream font-semibold px-8 py-4 rounded-full text-base hover:bg-brown-mid transition-all hover:scale-105 shadow-xl shadow-brown/25">
+        <i class="fas fa-motorcycle text-gold text-lg group-hover:rotate-12 transition-transform"></i>
+        <span data-i18n="ord_talabat">Order on Talabat</span>
+        <i class="fas fa-arrow-right text-gold/60 text-xs group-hover:translate-x-1 transition-transform"></i>
+      </a>
+      <a href="https://deliveroo.com.kw/en/menu/kuwait/al-shaheed/joy-cafe-kuwait-city" target="_blank"
+         class="group inline-flex items-center justify-center gap-3 bg-white border-2 border-brown/20 text-brown font-semibold px-8 py-4 rounded-full text-base hover:bg-brown hover:text-cream hover:border-brown transition-all hover:scale-105 shadow-xl shadow-brown/10">
+        <i class="fas fa-bag-shopping text-lg"></i>
+        <span data-i18n="ord_deliveroo">Order on Deliveroo</span>
+        <i class="fas fa-arrow-right text-brown/30 text-xs group-hover:translate-x-1 transition-transform"></i>
+      </a>
+    </div>
+
+    <p class="text-brown/35 text-sm mt-8" data-i18n="ord_note">
+      <i class="fas fa-clock mr-1.5"></i>Available during branch hours &nbsp;·&nbsp; Fast delivery across Kuwait
+    </p>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════ -->
+<footer class="bg-brown-dark text-cream py-16 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+
+      <!-- Brand -->
+      <div>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-full border border-gold/50 flex items-center justify-center shrink-0">
+            <span class="font-display text-base font-semibold text-gold">JY</span>
+          </div>
+          <div class="font-display text-xl text-cream">Joy Cafe</div>
+        </div>
+        <p class="text-cream/45 text-sm leading-relaxed mb-5" data-i18n="foot_tagline">
+          TODAY I CHOOSE JOY — Premium crepes, desserts &amp; specialty drinks in Kuwait since 2012.
+        </p>
+        <div class="flex gap-3">
+          <a href="https://www.instagram.com/joy_cafe_kw/" target="_blank"
+             class="w-9 h-9 rounded-full border border-gold/30 flex items-center justify-center hover:border-gold transition-colors">
+            <i class="fab fa-instagram text-gold text-sm"></i>
+          </a>
+          <a href="tel:65538510"
+             class="w-9 h-9 rounded-full border border-gold/30 flex items-center justify-center hover:border-gold transition-colors">
+            <i class="fas fa-phone text-gold text-sm"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h4 class="font-display text-lg text-cream mb-5" data-i18n="foot_links">Quick Links</h4>
+        <div class="flex flex-col gap-3">
+          <a href="#bestsellers" class="text-cream/45 text-sm hover:text-gold transition-colors" data-i18n="nav_menu">Menu</a>
+          <a href="#story"       class="text-cream/45 text-sm hover:text-gold transition-colors" data-i18n="nav_story">Our Story</a>
+          <a href="#branches"    class="text-cream/45 text-sm hover:text-gold transition-colors" data-i18n="nav_branches">Branches</a>
+          <a href="#order"       class="text-cream/45 text-sm hover:text-gold transition-colors" data-i18n="nav_order">Order Now</a>
+        </div>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <h4 class="font-display text-lg text-cream mb-5" data-i18n="foot_contact">Contact</h4>
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center gap-3">
+            <i class="fas fa-phone text-gold text-xs w-4"></i>
+            <a href="tel:65538510" class="text-cream/45 text-sm hover:text-gold transition-colors ltr-force">65538510</a>
+          </div>
+          <div class="flex items-center gap-3">
+            <i class="fab fa-instagram text-gold text-xs w-4"></i>
+            <a href="https://www.instagram.com/joy_cafe_kw/" target="_blank" class="text-cream/45 text-sm hover:text-gold transition-colors">@joy_cafe_kw</a>
+          </div>
+          <div class="flex items-center gap-3">
+            <i class="fas fa-link text-gold text-xs w-4"></i>
+            <a href="https://reachlink.com/joy_cafe_kw" target="_blank" class="text-cream/45 text-sm hover:text-gold transition-colors">reachlink.com/joy_cafe_kw</a>
+          </div>
+          <div class="flex items-center gap-3">
+            <i class="fas fa-location-dot text-gold text-xs w-4"></i>
+            <span class="text-cream/45 text-sm" data-i18n="foot_loc">Kuwait — 4 Branches</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="border-t border-cream/10 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <p class="text-cream/25 text-xs" data-i18n="foot_copy">&copy; 2026 Joy Cafe Kuwait. All rights reserved.</p>
+      <p class="text-cream/20 text-xs font-display italic">TODAY I CHOOSE JOY</p>
+    </div>
+
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════ -->
+<script>
+// ─── TRANSLATIONS ─────────────────────────────
+const TR = {
+  en: {
+    nav_tagline:   'Kuwait · Since 2012',
+    nav_menu:      'Menu',
+    nav_story:     'Our Story',
+    nav_branches:  'Branches',
+    nav_order:     'Order Now',
+    nav_cta:       'Order Now',
+
+    hero_badge:    'Est. 2012 · 4 Branches in Kuwait',
+    hero_line1:    'TODAY',
+    hero_line2:    'I Choose',
+    hero_line3:    'JOY',
+    hero_sub:      'Premium crepes, artisan desserts, and specialty drinks — crafted with passion in Kuwait since 2012.',
+    hero_cta1:     'Order on Talabat',
+    hero_cta2:     'Order on Deliveroo',
+    hero_badge2:   'Best Seller',
+
+    stat1: 'Followers', stat2: 'Branches', stat3: 'Years of Joy', stat4: 'Talabat Rating',
+
+    tick1: 'Fresh Crepes Daily',
+    tick2: '4 Branches Across Kuwait',
+    tick3: 'Delivery via Talabat & Deliveroo',
+    tick4: 'Catering & Events',
+
+    bs_eyebrow: 'Customer Favorites',
+    bs_title:   'Best Sellers',
+    bs_fanfave: 'Fan Fave',
+    bs_musttry: 'Must Try',
+    bs1_name: 'Joy Crepe',        bs1_desc: 'Our signature crepe — thin, golden, and filled with your choice of sweet or savory ingredients.',
+    bs2_name: 'Kinder Crepe',     bs2_desc: 'Loaded with Kinder chocolate, topped with fresh raspberries. Pure indulgence in every bite.',
+    bs3_name: 'Choco Fondue',     bs3_desc: 'Rich, warm chocolate fondue served with fresh fruits and dippers — a true celebration dessert.',
+
+    menu_eyebrow: 'Explore',
+    menu_title:   'Our Menu',
+    tab_crepes: 'Crepes', tab_desserts: 'Desserts', tab_savory: 'Savory', tab_drinks: 'Beverages',
+
+    c1:'Joy Crepe',        c1d:'Our classic signature crepe',
+    c2:'Kinder Crepe',     c2d:'Kinder chocolate & fresh raspberries',
+    c3:'Choco Strawberry', c3d:'Rich chocolate meets fresh strawberry',
+    c4:'Brownie Crepe',    c4d:'Crepe stuffed with brownie & raspberries',
+    d1:'Chocolate Fondue', d1d:'Warm chocolate with fruit dippers',
+    d2:'Souffles',         d2d:'Light, airy, perfectly risen',
+    d3:'Signature Cakes',  d3d:'Custom celebration cakes',
+    d4:'Pastries',         d4d:'Freshly baked each morning',
+    s1:'Biryani',          s1d:'Aromatic, perfectly spiced rice',
+    s2:'Fresh Salads',     s2d:'Crisp, seasonal ingredients',
+    s3:'Pasta',            s3d:'Classic pasta, made fresh daily',
+    s4:'Sandwiches',       s4d:'Hearty, satisfying bites',
+    b1:'Specialty Coffee', b1d:'Espresso to specialty lattes',
+    b2:'Iced Drinks',      b2d:'Refreshing cold beverages',
+    b3:'Specialty Drinks', b3d:'Unique signature beverages',
+    b4:'Hot Drinks',       b4d:'Warming seasonal specials',
+
+    story_eyebrow: 'Since 2012',
+    story_title:   'Born from a Passion for Joy',
+    story_p1: 'Joy Cafe started as a home-based dream in 2012 — a passion project born from love of quality desserts and unique culinary experiences. Two years later, our first physical outlet opened its doors, and Kuwait welcomed us with open arms.',
+    story_p2: "Today, with 4 branches across Kuwait's prime locations and a loyal community of over 51,000 followers, we remain true to our founding mission: delivering moments of joy through premium food and genuine hospitality.",
+    tl1: 'Home-based beginnings',
+    tl2: 'First outlet opens in Kuwait',
+    tl3_year: 'Today',
+    tl3: '4 branches · 51K+ followers',
+
+    br_eyebrow: 'Find Us',
+    br_title:   'Our Branches',
+    br_sub:     "Visit us at any of our 4 locations across Kuwait's prime destinations.",
+    br1_name: 'The Gate Mall',    br1_loc: 'The Gate Mall, Kuwait',
+    br2_name: 'The Spot, Miseilah', br2_loc: 'The Spot, Miseilah Beach, Kuwait',
+    br3_name: 'Kuwait City',      br3_loc: 'Kuwait City Branch',
+    br4_name: 'Kuwait',           br4_loc: 'Coming Soon · New Location',
+
+    ord_eyebrow: 'Delivery',
+    ord_title:   'Bring Joy Home',
+    ord_sub:     'Order your favorite crepes and desserts delivered straight to your door across Kuwait.',
+    ord_talabat: 'Order on Talabat',
+    ord_deliveroo:'Order on Deliveroo',
+    ord_note:    'Available during branch hours · Fast delivery across Kuwait',
+
+    foot_tagline: 'TODAY I CHOOSE JOY — Premium crepes, desserts & specialty drinks in Kuwait since 2012.',
+    foot_links:   'Quick Links',
+    foot_contact: 'Contact',
+    foot_loc:     'Kuwait — 4 Branches',
+    foot_copy:    '© 2026 Joy Cafe Kuwait. All rights reserved.',
+  },
+
+  ar: {
+    nav_tagline:   'الكويت · منذ 2012',
+    nav_menu:      'القائمة',
+    nav_story:     'قصتنا',
+    nav_branches:  'الفروع',
+    nav_order:     'اطلب الآن',
+    nav_cta:       'اطلب الآن',
+
+    hero_badge:    'تأسست 2012 · 4 فروع في الكويت',
+    hero_line1:    'اليوم',
+    hero_line2:    'أختار',
+    hero_line3:    'الفرح',
+    hero_sub:      'كريب فاخر، حلويات مميزة، ومشروبات خاصة — مصنوعة بشغف في الكويت منذ 2012.',
+    hero_cta1:     'اطلب عبر طلبات',
+    hero_cta2:     'اطلب عبر ديليفرو',
+    hero_badge2:   'الأكثر مبيعاً',
+
+    stat1: 'متابع', stat2: 'فروع', stat3: 'سنوات من الفرح', stat4: 'تقييم طلبات',
+
+    tick1: 'كريب طازج يومياً',
+    tick2: '4 فروع في الكويت',
+    tick3: 'توصيل عبر طلبات وديليفرو',
+    tick4: 'تقديم الطعام والفعاليات',
+
+    bs_eyebrow: 'المفضلات',
+    bs_title:   'الأكثر مبيعاً',
+    bs_fanfave: 'الأكثر طلباً',
+    bs_musttry: 'لا تفوتك',
+    bs1_name: 'كريب جوي',          bs1_desc: 'كريبنا المميز — رفيع، ذهبي، ومحشو بمكوناتك المفضلة.',
+    bs2_name: 'كريب كيندر',        bs2_desc: 'محمّل بشوكولاتة كيندر الكريمية مع توت طازج. إغراء لا يقاوم.',
+    bs3_name: 'شوكولاتة فوندو',    bs3_desc: 'فوندو شوكولاتة دافئ وغني مع فواكه طازجة — حلوى الاحتفالات.',
+
+    menu_eyebrow: 'استكشف',
+    menu_title:   'قائمتنا',
+    tab_crepes: 'الكريب', tab_desserts: 'الحلويات', tab_savory: 'المالح', tab_drinks: 'المشروبات',
+
+    c1:'كريب جوي',          c1d:'كريبنا الكلاسيكي المميز',
+    c2:'كريب كيندر',        c2d:'شوكولاتة كيندر مع توت طازج',
+    c3:'كريب شوكو فراولة',  c3d:'شوكولاتة غنية مع فراولة طازجة',
+    c4:'كريب براوني',       c4d:'كريب محشو بقطع البراوني',
+    d1:'فوندو الشوكولاتة',  d1d:'شوكولاتة دافئة مع مغمسات',
+    d2:'سوفليه',            d2d:'خفيف، هوائي، مرتفع تماماً',
+    d3:'كيكات مميزة',       d3d:'كيكات احتفالية مخصصة',
+    d4:'معجنات',            d4d:'طازجة يومياً',
+    s1:'برياني',            s1d:'أرز عطري متبّل بإتقان',
+    s2:'سلطات طازجة',       s2d:'مكونات موسمية طازجة',
+    s3:'باستا',             s3d:'أطباق باستا كلاسيكية طازجة',
+    s4:'سندويشات',          s4d:'لقمات شهية ومشبعة',
+    b1:'قهوة مختصة',        b1d:'من الإسبريسو إلى اللاتيه',
+    b2:'مشروبات باردة',     b2d:'مشروبات منعشة ومبردة',
+    b3:'مشروبات خاصة',      b3d:'مشروبات توقيع مميزة',
+    b4:'مشروبات ساخنة',     b4d:'إصدارات موسمية دافئة',
+
+    story_eyebrow: 'منذ 2012',
+    story_title:   'وُلدنا من شغف الفرح',
+    story_p1: 'بدأت جوي كافيه كحلم منزلي عام 2012 — مشروع انطلق من شغف الحلويات الفاخرة والتجارب الطهوية الفريدة. بعد عامين، فتح أول فرع أبوابه، ورحّبت الكويت بنا بأحضان مفتوحة.',
+    story_p2: 'اليوم، مع 4 فروع في أرقى مواقع الكويت ومجتمع وفي يضم أكثر من 51,000 متابع، نبقى أوفياء لمهمتنا التأسيسية: تقديم لحظات الفرح من خلال الطعام الفاخر والضيافة الحقيقية.',
+    tl1: 'البدايات المنزلية',
+    tl2: 'افتتاح أول فرع في الكويت',
+    tl3_year: 'اليوم',
+    tl3: '4 فروع · 51K+ متابع',
+
+    br_eyebrow: 'أوجدنا',
+    br_title:   'فروعنا',
+    br_sub:     'زورنا في أي من فروعنا الأربعة المنتشرة في أرقى وجهات الكويت.',
+    br1_name: 'ذا غيت مول',       br1_loc: 'ذا غيت مول، الكويت',
+    br2_name: 'ذا سبوت، مسيلة',   br2_loc: 'ذا سبوت، شاطئ مسيلة، الكويت',
+    br3_name: 'مدينة الكويت',     br3_loc: 'فرع مدينة الكويت',
+    br4_name: 'الكويت',           br4_loc: 'قريباً · موقع جديد',
+
+    ord_eyebrow:  'توصيل',
+    ord_title:    'أحضر الفرح لبيتك',
+    ord_sub:      'اطلب كريبك المفضل والحلويات توصيلاً مباشرةً لبابك في جميع أنحاء الكويت.',
+    ord_talabat:  'اطلب عبر طلبات',
+    ord_deliveroo:'اطلب عبر ديليفرو',
+    ord_note:     'متاح خلال أوقات الفروع · توصيل سريع في جميع أنحاء الكويت',
+
+    foot_tagline: 'اليوم أختار الفرح — كريب فاخر وحلويات ومشروبات مميزة في الكويت منذ 2012.',
+    foot_links:   'روابط سريعة',
+    foot_contact: 'تواصل معنا',
+    foot_loc:     'الكويت — 4 فروع',
+    foot_copy:    '© 2026 جوي كافيه الكويت. جميع الحقوق محفوظة.',
+  }
+};
+
+// ─── LANGUAGE ─────────────────────────────────
+let lang = localStorage.getItem('preferred-language') || 'en';
+
+function setLang(l) {
+  lang = l;
+  localStorage.setItem('preferred-language', l);
+
+  const html = document.documentElement;
+  html.setAttribute('lang', l);
+  html.setAttribute('dir', l === 'ar' ? 'rtl' : 'ltr');
+
+  const dict = TR[l];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (dict[key] !== undefined) el.textContent = dict[key];
+  });
+
+  // Update switcher buttons
+  const btnEn = document.getElementById('btn-en');
+  const btnAr = document.getElementById('btn-ar');
+  if (l === 'en') {
+    btnEn.classList.add('bg-brown','text-cream');    btnEn.classList.remove('text-brown');
+    btnAr.classList.remove('bg-brown','text-cream'); btnAr.classList.add('text-brown');
+  } else {
+    btnAr.classList.add('bg-brown','text-cream');    btnAr.classList.remove('text-brown');
+    btnEn.classList.remove('bg-brown','text-cream'); btnEn.classList.add('text-brown');
+  }
+}
+
+// ─── MOBILE MENU ──────────────────────────────
+function toggleMobile() {
+  const nav  = document.getElementById('mobile-nav');
+  const icon = document.getElementById('ham-icon');
+  nav.classList.toggle('open');
+  icon.className = nav.classList.contains('open') ? 'fas fa-times text-lg' : 'fas fa-bars text-lg';
+}
+
+// ─── MENU TABS ────────────────────────────────
+function switchTab(id) {
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  document.querySelector('[data-tab="' + id + '"]').classList.add('active');
+}
+
+// ─── SCROLL REVEAL ────────────────────────────
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ─── NAV SCROLL SHADOW ────────────────────────
+window.addEventListener('scroll', () => {
+  document.getElementById('site-header').style.boxShadow =
+    window.scrollY > 20 ? '0 2px 20px rgba(139,69,19,.08)' : 'none';
+});
+
+// ─── INIT ─────────────────────────────────────
+setLang(lang);
+</script>
+
+</body>
+</html>
